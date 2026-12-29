@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "feature": "N-01",
+  "title": "可开关热成像 + 三色热成像逐武器配色 + 无实体镜片全屏热成像兜底",
+  "localBuildLabel": "BF2OE_R180S1",
+  "submissionMode": "只提交新功能代码；与最新上游的整合由原作者完成",
+  "base": {
+    "version": "R180",
+    "commit": "a7596bf904b7ea3c31b9741cca27d7186cda917c",
+    "subject": "R180 weapon transitions and optic aperture recovery",
+    "note": "干净功能分支从上游 R180 提交出发，不含本地 F-00 提交或内部历史。"
+  },
+  "upstreamLatestAtPackaging": {
+    "observedAt": "2026-12-29",
+    "remote": "https://github.com/CrazyDaifu/BF2OE.git",
+    "branch": "main",
+    "version": "R188",
+    "commit": "faceb6a818edf9da969cbe53b141331c90cc16c7",
+    "subject": "R188: update gestures, MCX audio, ADS attachments, loadouts, thermal optics and HUD",
+    "integrationOwner": "原作者（本提交不做 R188 整合）"
+  },
+  "submission": {
+    "branch": "feature/n01-thermal-optics",
+    "commit": "c99479c3785482cee913c3f9c82dac63521a25e7",
+    "commitMessage": "Add per-weapon thermal palettes, ADS toggle and full-screen fallback",
+    "fork": "xacte2/BF2OE",
+    "forkRemoteBranch": "feature/n01-thermal-optics",
+    "pushed": true,
+    "pullRequest": {
+      "repository": "CrazyDaifu/BF2OE",
+      "number": 2,
+      "url": "https://github.com/CrazyDaifu/BF2OE/pull/2",
+      "state": "open",
+      "draft": true,
+      "base": "main",
+      "head": "xacte2:feature/n01-thermal-optics"
+    },
+    "handoffBranch": {
+      "fork": "xacte2/BF2OE",
+      "branch": "n01-handoff",
+      "contents": [
+        "README.md",
+        "manifest.json",
+        "extraction-report.md",
+        "N01.patch",
+        "PR_BODY.md"
+      ],
+      "note": "交接文档不在代码 PR 差异内；PR 正文链接该分支。"
+    },
+    "patch": "N01.patch",
+    "patchBytes": 204237,
+    "patchSha256": "34d37cb3d47661f55ce18640a210d4e566988c80cabd2c3f3a45ef0c5b452f41",
+    "diffBase": "a7596bf904b7ea3c31b9741cca27d7186cda917c",
+    "diffHead": "c99479c3785482cee913c3f9c82dac63521a25e7",
+    "stats": {
+      "filesChanged": 38,
+      "insertions": 1181,
+      "deletions": 87
+    }
+  },
+  "includedFileCount": 38,
+  "categoryCounts": {
+    "native-source": 9,
+    "host-ui": 2,
+    "config": 3,
+    "projection": 5,
+    "templates-tutorials": 14,
+    "product-docs": 4,
+    "test": 1
+  },
+  "includedFiles": [
+    {"path": "lens-mvp/source/component.cpp", "category": "native-source"},
+    {"path": "lens-mvp/source/delegates.hpp", "category": "native-source"},
+    {"path": "lens-mvp/source/lens_effect_policy.hpp", "category": "native-source"},
+    {"path": "lens-mvp/source/masked_zoom.hpp", "category": "native-source"},
+    {"path": "work/native/action_core/AmmoProfilePolicy.h", "category": "native-source"},
+    {"path": "work/native/action_core/LensFovCouplingRuntime.h", "category": "native-source"},
+    {"path": "work/native/action_core/LensProfilePolicy.h", "category": "native-source"},
+    {"path": "work/native/action_core/WeaponProfileParser.h", "category": "native-source"},
+    {"path": "work/native/runtime.cpp", "category": "native-source"},
+    {"path": "work/bf2-native/LensEffectsDialog.cs", "category": "host-ui"},
+    {"path": "work/bf2-native/Host/Localization/EnglishText.cs", "category": "host-ui"},
+    {"path": "work/bf2-native/project.json", "category": "config"},
+    {"path": "work/bf2-native/settings-registry.json", "category": "config"},
+    {"path": "build-tools/feature-relations.json", "category": "config"},
+    {"path": "work/bf2-native/feature-contracts.json", "category": "projection"},
+    {"path": "work/bf2-native/native-config-generated.json", "category": "projection"},
+    {"path": "work/native/runtime_config.generated.hpp", "category": "projection"},
+    {"path": "work/drop/runtime_adapter.generated.hpp", "category": "projection"},
+    {"path": "work/crawl/runtime_abi.hpp", "category": "projection"},
+    {"path": "ProfileTemplates/README.md", "category": "templates-tutorials"},
+    {"path": "ProfileTemplates/weapon-template.ini", "category": "templates-tutorials"},
+    {"path": "ProfileTemplates/weapon-template.en.ini", "category": "templates-tutorials"},
+    {"path": "ProfileTemplates/WeaponOverlay/Objects/Weapons/Handheld/RIF_MCX_MULTI/BF2OE/RIF_MCX_MULTI.ini", "category": "templates-tutorials"},
+    {"path": "ProfileTemplates/WeaponOverlay/Objects/Weapons/Handheld/usrif_mk47/BF2OE/usrif_mk47.ini", "category": "templates-tutorials"},
+    {"path": "build-tools/weapon-profile-sources/RIF_MCX_MULTI/BF2OE/RIF_MCX_MULTI.ini", "category": "templates-tutorials"},
+    {"path": "build-tools/weapon-profile-sources/usrif_mk47/BF2OE/usrif_mk47.ini", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/Source/weapon-actions.manual.json", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/Source/weapon-actions.en.json", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/weapon-actions-codes.json", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/weapon-actions.html", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/weapon-actions.en.html", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/Examples/WeaponActions2/weapon-template.ini", "category": "templates-tutorials"},
+    {"path": "work/bf2-native/Tutorials/Examples/WeaponActions2/MCX_weapon.ini", "category": "templates-tutorials"},
+    {"path": "docs/github-development/current-state.md", "category": "product-docs"},
+    {"path": "docs/github-development/settings-map.md", "category": "product-docs"},
+    {"path": "docs/github-development/feature-overview.md", "category": "product-docs"},
+    {"path": "docs/github-development/native-and-rendering.md", "category": "product-docs"},
+    {"path": "build-tools/test_feature_relations.py", "category": "test"}
+  ],
+  "excludedLocal": {
+    "f00Coop255Bot": [
+      "work/native/assemble.py（F-00 clamps；分支保持 R180 基线未改）",
+      "settings-registry.json / feature-contracts.json 的 coop-bot-cap shared group",
+      "F-00 重新构建产生的原生/组件指纹与 current-catalog-definition.json、runtime-abi-check.json 等"
+    ],
+    "localBuildNamingR180S1": [
+      "project.json 的 BuildOutputSubdirectory：提交树保持 BF2OE_R180，本地 main 为 BF2OE_R180S1",
+      "build-tools/release_metadata.py、source_preflight.py、build.py、release_gate.py、source_package.py、verify_buildkit.py 的 S 后缀兼容",
+      "test_build_release_report.py、test_release_gate.py、test_source_package.py 的本地 S 命名测试",
+      "docs/github-development/current-state.md 的 R180S1 行（提交树已在干净 R180 上重新生成 R180 版本）",
+      "BF2OE/docs/LOCAL_BUILD_VERSIONING.md、GITHUB_SUBMISSION.md 等本地管理文档"
+    ],
+    "buildGeneratedFingerprints": [
+      "work/bf2-native/lens-mvp-component.json",
+      "work/bf2-native/hud-product-component.json",
+      "work/bf2-native/ai-enhancement-component.json",
+      "work/bf2-native/native-error-wrapper.json",
+      "project.json 的 NativeSHA256（保留 R180 基线值；完整构建后刷新）",
+      "dist/、build-logs/、temp/、work/artifacts/、work/ai-service/prepared/、本地 EXE/DLL/ZIP 与日志"
+    ],
+    "internalDocs": [
+      "BF2OE/docs/N01_IMPLEMENTATION.md",
+      "BF2OE/docs/N01_FULLSCREEN_THERMAL.md",
+      "BF2OE/docs/PLAN_R180.md、BF2OE/README.md、BF2OE/BF2OE_R180_更新记录.md",
+      "BF2OE/submission/ 与 BF2OE/worktrees/ 下的本地提交管理文件"
+    ]
+  },
+  "cleanTreeGeneration": {
+    "settingsAndProjections": "从 N-01-only settings-registry.json 在干净树运行 work/bf2-native/generate_settings.py 重建 feature-contracts.json、native-config-generated.json 等；RegistryDigest=3606046f3b32d35c4a2a620e627135a7090fc182cc76b96534542076bc1fc004",
+    "docs": "在干净树运行 build-tools/source_package.py sync 重建 current-state.md 与 settings-map.md（R180 / CV147 / 204 DWORD / 816 字节 / 215 键）",
+    "tutorials": "教程源与生成物按 R180 基线 + N-01 模板/教程改动同步；未带入本地 S 标识"
+  },
+  "cleanlinessChecks": {
+    "f00OrLocalNamingMatchesInDiff": {
+      "coop-bot-cap": 0,
+      "COOP 255": 0,
+      "F-00": 0,
+      "R180S1": 0,
+      "build-logs": 0
+    },
+    "untrackedFiles": 0,
+    "gitDiffCheck": "PASS (core.whitespace=cr-at-eol)",
+    "sourcePackageCheck": "PASS: 3849 files, 925 local links",
+    "componentJsonFilesUntouched": [
+      "work/bf2-native/lens-mvp-component.json",
+      "work/bf2-native/hud-product-component.json",
+      "work/bf2-native/ai-enhancement-component.json",
+      "work/bf2-native/native-error-wrapper.json"
+    ]
+  },
+  "buildGeneratedAfterIntegration": [
+    "project.json 的 NativeSHA256（以及按完整构建流程刷新的 NativeBuildPending）",
+    "work/bf2-native/lens-mvp-component.json",
+    "work/bf2-native/hud-product-component.json",
+    "work/bf2-native/ai-enhancement-component.json",
+    "work/bf2-native/native-error-wrapper.json",
+    "合并 settings-registry/feature-relations 后重新生成 feature-contracts.json、native-config-generated.json、runtime_config.generated.hpp、runtime_adapter.generated.hpp、runtime_abi.hpp",
+    "合并后运行 source_package.py sync 刷新 current-state.md、settings-map.md"
+  ],
+  "upstreamR188Overlap": [
+    "ProfileTemplates/WeaponOverlay/Objects/Weapons/Handheld/RIF_MCX_MULTI/BF2OE/RIF_MCX_MULTI.ini",
+    "build-tools/weapon-profile-sources/RIF_MCX_MULTI/BF2OE/RIF_MCX_MULTI.ini",
+    "docs/github-development/current-state.md",
+    "docs/github-development/feature-overview.md",
+    "docs/github-development/native-and-rendering.md",
+    "docs/github-development/settings-map.md",
+    "lens-mvp/source/component.cpp",
+    "lens-mvp/source/delegates.hpp",
+    "work/bf2-native/Host/Localization/EnglishText.cs",
+    "work/bf2-native/Tutorials/Examples/WeaponActions2/MCX_weapon.ini",
+    "work/bf2-native/Tutorials/weapon-actions-codes.json",
+    "work/bf2-native/Tutorials/weapon-actions.en.html",
+    "work/bf2-native/Tutorials/weapon-actions.html",
+    "work/bf2-native/native-config-generated.json",
+    "work/bf2-native/project.json",
+    "work/bf2-native/settings-registry.json",
+    "work/native/action_core/LensFovCouplingRuntime.h",
+    "work/native/runtime.cpp",
+    "work/native/runtime_config.generated.hpp"
+  ],
+  "upstreamOverlapSummary": "R180→R188 共改动 310 个文件；N-01 的 38 个文件中有 19 个与上游改动路径重合。高风险为 work/native/runtime.cpp、work/native/action_core/LensFovCouplingRuntime.h、lens-mvp/source/component.cpp；R188 的 lens_effect_policy.hpp 未变，N-01 新增 request 49 当前未见编号冲突。",
+  "verification": {
+    "scope": "clean R180 feature tree（不含本地 F-00 与 R180S1 命名）",
+    "passed": [
+      "source_preflight: SOURCE_PREFLIGHT_PASSED; checks=58; relations=PASS; warnings=[]",
+      "feature_relations.py: PASS (nodes=33, reviewedLayoutAppend=39, settingsSlots=202, resourceAssets=19)",
+      "source_package.py check: PASS (3849 files, 925 local links)",
+      "git diff --check: PASS",
+      "tutorial generator --check: 6 files/templates current; tutorial tests 11/11",
+      "build-tools/test_feature_relations.py: 34/34",
+      "tests-495/test_weapon_native_settings.py: 4/4",
+      "build-tools/test_default_projection.py: PASS",
+      "build-tools/test_source_package.py: 15/15",
+      "build-tools/test_release_gate.py: 14/14",
+      "tests-495/test_build_release_report.py: 3/3",
+      "tests-495/test_transition_retirement.py: 4/4",
+      "tests-495/test_ui495_source.py: 12/12",
+      "tests-495/test_weapon_mainform_draft.py: 7/7",
+      "tests-495/test_weapon_profile_text.py: PASS 16001 checks (existing fixture, not specific to N-01 keys)",
+      "tests-495/test_weapon_profile_load_reads.py: 25 tests OK (skipped=2)",
+      "tests-495/test_weapon_profile_registration.py: 15 tests OK (skipped=2)"
+    ],
+    "notRunOrEnvironmentLimited": [
+      "未运行完整 BUILD.cmd、安装回读或游戏内验证；本功能树仅为 R180 源码级整合候选",
+      "未做 R188 整合（由原作者完成）；合并后必须重新生成投影、完整构建并实机验证",
+      "check_development.py source 整组未运行：其中 test_git_update.py 在受限环境 git clone 失败；test_host_row_policy.py 在 PowerShell 加载临时夹具时受环境限制；test_hud_companion_reads.py 需要完整构建生成物",
+      "tests-495/test_ammo_profile.py 需要 g++、test_weapon_action_native.py 需要 GNU as --32，当前环境不可用",
+      "N-01 主实现与 T 长按兼容已由用户在本地 R180（含 F-00）编译/实机验证；无实体镜片全屏热成像补充与 R180S1 构建命名尚未重新 BUILD/实机验证"
+    ],
+    "extractionReport": "extraction-report.md"
+  },
+  "knownFollowUps": [
+    "N-01 新解析键/T 手势/全屏 HUD 前路径当前主要靠临时夹具与本轮源码检查验证；是否补充持久化自动化测试由作者决定（本提交未新增）",
+    "若原作者要求 PR 中包含构建指纹，需在整合后的基线上实际完整构建后补齐，不能沿用本地含 F-00 的指纹"
+  ]
+}
